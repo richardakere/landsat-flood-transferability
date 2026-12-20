@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the authors and associated paper."
+title: "Reference sampling and flood susceptibility transfer"
+type: software
+authors:
+  - family-names: Akeredolu
+    given-names: Richard Joshua
+    orcid: "https://orcid.org/0009-0009-9280-8886"
+  - family-names: Bahmani
+    given-names: Homa
+    orcid: "https://orcid.org/0000-0002-9212-5163"
+  - family-names: Ao
+    given-names: Yibin
+    orcid: "https://orcid.org/0000-0001-7288-638X"
+  - family-names: Ologun
+    given-names: Sodiq Babatunde
+    orcid: "https://orcid.org/0009-0000-0391-413X"

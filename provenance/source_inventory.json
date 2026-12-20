@@ -1,0 +1,302 @@
+{
+  "data_preparation/Landsat_GEE_Code.txt": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "parent/Landsat_GEE_Code.txt",
+    "sha256": "ba7280d8a0047665c4a7c0f405d01e3081746c6f6db6a1f5512520d07c936292"
+  },
+  "data_preparation/compare_kogi_anchors_v4.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "parent/compare_kogi_anchors_v4.py",
+    "sha256": "d3cebf8416f148b0459d0dac819cf7837836d63c5793b4bd3a38dc8721eb7034"
+  },
+  "data_preparation/find_dem_candidates.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "find_dem_candidates.py",
+    "sha256": "fe6db14a39bf58de745014437fafc354f50b79fce7b151b69166f84aacf46711"
+  },
+  "data_preparation/gee_perm_water.js": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/gee_perm_water.js",
+    "sha256": "1ddd9100f0f3e0937bec8dfb55add638ed13f54550d91f47ea87ebac034714f9"
+  },
+  "data_preparation/inventory_v4_inputs.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "parent/inventory_v4_inputs.py",
+    "sha256": "d5541db6764eaa37813e7862caa070f2bc71ca0423d5c3f4155cba52a77d2035"
+  },
+  "data_preparation/terrain/audit_final_terrain_v4.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/terrain_v4/audit_final_terrain_v4.py",
+    "sha256": "f17d2d2f650bdf50a16f57b3375b5df935accbfe10d3f7e94efffd920b482325"
+  },
+  "data_preparation/terrain/audit_terrain_basepixels_v4.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/terrain_v4/audit_terrain_basepixels_v4.py",
+    "sha256": "e64bb4bfc264a8adbe68832738a4805d9e3632c885aa0712d4cf6dab7bb5ac3a"
+  },
+  "data_preparation/terrain/prepare_terrain_v4.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/terrain_v4/prepare_terrain_v4.py",
+    "sha256": "00da2ca73f8dce033efbf0504c22c623fb71c89165417cd6dabff5b400c9c5ab"
+  },
+  "experiments/a0_overlap_reeval.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/a0_overlap_reeval.py",
+    "sha256": "c560ff70b544a892b15e0ea1cab39074c0afb76ce1696f80f58f57402a519f13"
+  },
+  "experiments/a3_label_free_controls.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/a3_label_free_controls.py",
+    "sha256": "f4866ffc92c0e08f40e86d8a7bfabab4545b60d6b79f58d4c330b217bcdd5213"
+  },
+  "experiments/a4_hard_negatives_and_distance.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/a4_hard_negatives_and_distance.py",
+    "sha256": "e4e28610e7fc597e1ac3084d675d3df27414155f8b36f37dddaa60c59dcf6caf"
+  },
+  "experiments/a4b_hard_negatives_a3.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/a4b_hard_negatives_a3.py",
+    "sha256": "1e2ce32c0c8467dc3526ebaac0fd0b39e8c0600267dca18f54635a6faf7520ea"
+  },
+  "experiments/a6_scratch_baseline.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/a6_scratch_baseline.py",
+    "sha256": "c440e0806a92fd62e790e50d6d6a706b641d56d650e744d3940673ef9d5f4861"
+  },
+  "experiments/a7_input_groups.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/a7_input_groups.py",
+    "sha256": "8c322409924ae7b5febf50969b3281b963b959a18cfe62e56f0ba470a88a41e2"
+  },
+  "experiments/a7_make_hand.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/a7_make_hand.py",
+    "sha256": "7dfa57242d60ebb7c8858b8e4679cc044493c02c818718837d03bd1a2a148131"
+  },
+  "experiments/a8_tree_baselines.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/a8_tree_baselines.py",
+    "sha256": "f26785528b1f870b661243d35b680ca1149eb836500e8f4cc335638dd55f32c6"
+  },
+  "experiments/akere_external_impact_v4.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/akere_external_impact_v4.py",
+    "sha256": "4d118427b9f6d7a353bd6c0ca3c7e322206066e2d602f134b6cd836079cbfd8c"
+  },
+  "experiments/align_labels_v4.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/align_labels_v4.py",
+    "sha256": "534c959369b724b1c9f5c7619da1cbe5d689fb0ee7deeacb9afa50295cad4a1a"
+  },
+  "experiments/audit_annual_ablation_v4.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/audit_annual_ablation_v4.py",
+    "sha256": "bb3e83a201455482f587752ef7ba9a162ab0eed9c86a1f683206e9d10ef1ff6d"
+  },
+  "experiments/audit_labels_v4.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/audit_labels_v4.py",
+    "sha256": "527a3ea626093ffbc8b74294e37213ce8b3412cc555ddaddc4c02128a3d4e867"
+  },
+  "experiments/audit_selected_patch_missingness_v4.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/audit_selected_patch_missingness_v4.py",
+    "sha256": "e2daabdc948f7b4150662c9e890b5c3bec6abd98dea7374e0bec55a810b87d22"
+  },
+  "experiments/audit_vuln_layers.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/audit_vuln_layers.py",
+    "sha256": "5a9ff6e5fbb2ce71890dae30af46ff3008d0367aad34b6d99e41bb0a087ea180"
+  },
+  "experiments/bench_cache.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/bench_cache.py",
+    "sha256": "dc85206229ae0d5417d30ff28d89e6855c0862227d4c6c254f9d05b7fe521b26"
+  },
+  "experiments/bench_common.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/bench_common.py",
+    "sha256": "2fe71763bf4ab56dcf5b2d5c192d7149e7fd7cb94352530212fd011bfd1bb122"
+  },
+  "experiments/bench_leaderboard.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/bench_leaderboard.py",
+    "sha256": "8c0c1aa24461ec45e56b932d2803c8620125ccf1048f8b71b15f3ddc19a928f7"
+  },
+  "experiments/bench_prithvi.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/bench_prithvi.py",
+    "sha256": "1013abc2eeb4c9f3704c99c88a675b9d248753005b0bbe0b377b6f209e742df9"
+  },
+  "experiments/bench_tiebreak.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/bench_tiebreak.py",
+    "sha256": "f76b0d3d5c936a245e1442c259d9b8ed7299cdff05a7da7179ed7e3c4209369e"
+  },
+  "experiments/bench_train.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/bench_train.py",
+    "sha256": "a681f8d46a1d540efe553a390bf794e706565946d97d5e8c92f904532f999411"
+  },
+  "experiments/bench_trees.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/bench_trees.py",
+    "sha256": "97abbe3793fd87e80e1a902fc29df9f2fd52e39c4ee74bb3f1b9939c01b705d5"
+  },
+  "experiments/build_impact_susceptibility_v4.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/build_impact_susceptibility_v4.py",
+    "sha256": "e97e6e1de262ad5b65b9ee2f4966dcfbe9fbe0860d1b64d0decf95713bb8c6be"
+  },
+  "experiments/build_temporal_crossfit_index_v4.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/build_temporal_crossfit_index_v4.py",
+    "sha256": "260fbefd1ed647343be657f177a95a86a049803145bd7ed144e16632eb188013"
+  },
+  "experiments/compare_annual_v4_final.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/compare_annual_v4_final.py",
+    "sha256": "d85073f277b7a40d0be4a15553b6675ef0e064eaa8df0da66e5e2eda1ca8cce4"
+  },
+  "experiments/draw_fig6_iom_external_validation.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/draw_fig6_iom_external_validation.py",
+    "sha256": "66be1bfb5accb524a1ca67451feb8812336201ceee585ae2a2f297a64c9cfd24"
+  },
+  "experiments/draw_real_susceptibility_reference_style.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/draw_real_susceptibility_reference_style.py",
+    "sha256": "cfedfb144935a6b42f6d2405b47065436a92b6bfd4110b7a8de9a025f833a567"
+  },
+  "experiments/export_fig_data.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/export_fig_data.py",
+    "sha256": "7e80abe06616fadc4bf43be66afe7f0e915c0abd2a31bfae30304aec3443b905"
+  },
+  "experiments/fig_maps_gpu.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/fig_maps_gpu.py",
+    "sha256": "092f12a02f02a7ae4db3b637d152739967a84a095f504d5c09f494fceb8bce7c"
+  },
+  "experiments/isprs_bins.py": {
+    "archive": "Previously prepared CPU analysis script",
+    "original": "isprs_bins.py",
+    "sha256": "a226f83beb3221b2ab2af74341f73854c1ef39837322033d392d8d727cf0c315"
+  },
+  "experiments/jag_phase2.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "jag_phase2.py",
+    "sha256": "4120897f3203a865d9dc88cba02a6c0a01453be091b05e1892ebfd820fb90067"
+  },
+  "experiments/jag_phase3.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "jag_phase3.py",
+    "sha256": "1b4cbf0732b20a55ff3c041d29130b8d092ed0b2e56e83e0ff6c6a2538984d90"
+  },
+  "experiments/jag_v4_audit.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "jag_v4_audit.py",
+    "sha256": "171c194660d863be09026ff247d633620379287b82b7f476eb72a103bfc2d16d"
+  },
+  "experiments/make_figure1_v4_final.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/make_figure1_v4_final.py",
+    "sha256": "94afd21248b6b3f34bc9308fb92ec75bc85b3c2f926752e49f658365f727d819"
+  },
+  "experiments/make_figure2_spatial_splits_v4.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/make_figure2_spatial_splits_v4.py",
+    "sha256": "64a9e2de1406902034a575f4d832c69f0b4a84257b8100f9d58df8485cea13bb"
+  },
+  "experiments/make_patch_metadata_v4.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/make_patch_metadata_v4.py",
+    "sha256": "18efb376c879c87bee58225c2fc7422cfeed200de5f91ecd641487062414ab03"
+  },
+  "experiments/prithvi_fewshot.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/prithvi_fewshot.py",
+    "sha256": "2dcc31101c9ea5d4140e268981702702d413e9d2ab48551122a3a653fe315f0b"
+  },
+  "experiments/prithvi_maps_iom.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/prithvi_maps_iom.py",
+    "sha256": "bab455ba589b5c9c6a6503b58fe95f6998dd8b70441aa2ae8235f8a9f2d49627"
+  },
+  "experiments/prithvi_temporal.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/prithvi_temporal.py",
+    "sha256": "229b859849cccbd6fa188b3cce77575a01eddec653c7dda6677d1e6abaf5fbf6"
+  },
+  "experiments/prithvi_variants.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/prithvi_variants.py",
+    "sha256": "98eb6eb28f2b9c04b2ffea9c4147df3fe6b5fe0d4be1d363e0b8094847ca8986"
+  },
+  "experiments/rev_common.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/rev_common.py",
+    "sha256": "aa45f17e352d628b3edb897c0562a2c48a405023fec7d9b31a251c9f4ac28b5b"
+  },
+  "experiments/review2.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/review2.py",
+    "sha256": "818e836bea7531ba8febfabc0a8bb94b22d78ee4c74c3983540f820b71a7ba44"
+  },
+  "experiments/rse_arch.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/rse_arch.py",
+    "sha256": "0a2a2496dcd8003befac93be7ab808e8ffd43a8e009e8db27ddfe263814139ab"
+  },
+  "experiments/rse_cpu.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/rse_cpu.py",
+    "sha256": "0dca2679462fef47345e849f1ec07482c6f3bb2dce859597151e42d73b40ebe7"
+  },
+  "experiments/rse_followup.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/rse_followup.py",
+    "sha256": "6f830f19a4ebd7594a6a5ee76c04503111118347025d1514ed50d1067601f9cb"
+  },
+  "experiments/rse_p40.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/rse_p40.py",
+    "sha256": "8c82cafeae967e5378304218b35d83d0c42f9b6b71306f60b74216ef093268b5"
+  },
+  "experiments/scaling_runs.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/scaling_runs.py",
+    "sha256": "c4dc3258e2db4b4e4475b46abefdabf4ab64e35011ff84fb68c42ed79daeb57d"
+  },
+  "experiments/summarize_fewshot_v4.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/summarize_fewshot_v4.py",
+    "sha256": "d8a3203bd5fbf6d1e42d5103d16b8603798bb0d64d5f8aa9b776355fc5c39689"
+  },
+  "experiments/summarize_static_v4.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/summarize_static_v4.py",
+    "sha256": "ccb9e50121bf42cc182154d7de56332838ad322c78f6f3b428e5b87fb1cf9907"
+  },
+  "experiments/train_annual_ablation_v4.py": {
+    "archive": "ISPRS_Remaining_Sources.zip",
+    "original": "Project/train_annual_ablation_v4.py",
+    "sha256": "6cf9c71653b9d78df3224b63f16958a5c052f2355acdc8dded732fecb52b8eec"
+  },
+  "experiments/train_fewshot_v4.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/train_fewshot_v4.py",
+    "sha256": "a35b950a78b48aaa4448bbf277a7ad1888069ec4ad807b33d6c2b5f9ca52fc18"
+  },
+  "experiments/train_static_transfer_v4.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/train_static_transfer_v4.py",
+    "sha256": "66324dd0ae579e69997e947d1f63913b8398cf00ae0bf5221b4f02abad0bf90e"
+  },
+  "experiments/train_temporal_crossfit_v4.py": {
+    "archive": "ISPRS_Original_Training_Sources.zip",
+    "original": "Project/train_temporal_crossfit_v4.py",
+    "sha256": "b195a6997604ac5d3ad2f6ccf961384e04dfb2da5c220cca3ec1aeafe47060d4"
+  }
+}

@@ -1,0 +1,21 @@
+# Original Python 3.9 environment (Linux).
+# Install torch 2.1.2+cu121 using its original CUDA 12.1 wheel or conda environment.
+# Known production versions:
+numpy==1.26.4
+scikit-learn==1.6.1
+torch==2.1.2+cu121
+# Other imported scientific/geo libraries. Capture exact versions on original R740.
+scipy
+rasterio
+affine
+geopandas
+pandas
+cartopy
+matplotlib
+pysheds
+xgboost
+huggingface-hub
+threadpoolctl
+# Prithvi's model code may require additional dependencies (check pinned model version).
+timm
+einops

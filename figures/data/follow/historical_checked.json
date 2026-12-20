@@ -1,0 +1,14 @@
+{
+  "directions": 12,
+  "draws": 20,
+  "launcher": "6f830f19a4ebd7594a6a5ee76c04503111118347025d1514ed50d1067601f9cb",
+  "local_positive_counts": {
+    "Anambra": 3,
+    "Borno": 5,
+    "Kogi": 5,
+    "Sokoto": 3
+  },
+  "prediction_sets": 120,
+  "protocol": "9a7bdb592797ddb0a6c02d9c0fe82916ba39c8a4c22bb52f8d868a1e39126bd5",
+  "source_selection": "mean validation AUC across seeds"
+}

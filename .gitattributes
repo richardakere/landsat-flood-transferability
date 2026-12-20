@@ -1,0 +1,10 @@
+*.py text eol=lf
+*.md text eol=lf
+*.csv -text whitespace=cr-at-eol
+*.json -text
+*.geojson -text
+*.png binary
+# Preserve the verified source bytes, including any original CRLF line endings.
+experiments/*.py -text
+data_preparation/** -text
+provenance/*.json -text

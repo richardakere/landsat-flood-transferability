@@ -1,0 +1,9 @@
+model,within,transfer,within_near,transfer_near,mean_weakest,below_chance_of_60
+Prithvi FT + aux.,0.967,0.906,0.855,0.769,0.624,0
+Frozen + aux.,0.962,0.857,0.83,0.73,0.654,0
+Frozen optical,0.962,0.856,0.828,0.726,0.628,0
+CNN-LSTM,0.965,0.848,0.841,0.715,0.479,3
+Random forest,0.958,0.815,0.816,0.731,0.435,10
+CNN-TAE,0.967,0.782,0.843,0.669,0.333,10
+XGBoost,0.958,0.769,0.814,0.691,0.434,7
+Static ResNet,0.965,0.73,0.829,0.624,0.267,16

@@ -1,0 +1,1080 @@
+// ============================================================================
+// AKERE FLOOD SUSCEPTIBILITY — LOCKED V4 ANNUAL PREDICTOR EXPORTER
+// ============================================================================
+//
+// FINAL ANNUAL BANDS:
+//
+//  1  Blue
+//  2  Green
+//  3  Red
+//  4  NIR
+//  5  SWIR1
+//  6  SWIR2
+//  7  NDVI
+//  8  NDWI
+//  9  NDBI
+// 10  BSI
+// 11  P_annual
+// 12  P_95
+//
+// Terrain is NOT exported here.
+//
+// Existing locked terrain on server:
+//
+// 13  elevation
+// 14  slope
+// 15  sin_aspect
+// 16  cos_aspect
+//
+// Landsat:
+//   2000–2012 = Landsat 5 + Landsat 7
+//   2013–2024 = Landsat 8
+//
+// Collection:
+//   USGS Landsat Collection 2 Tier 1 Level 2
+//
+// Reflectance scaling:
+//   SR * 0.0000275 - 0.2
+//
+// Composite:
+//   annual median of clear surface-reflectance observations
+//
+// QA:
+//   Fill
+//   Dilated cloud
+//   Cloud
+//   Cloud shadow
+//   Snow
+//   Cirrus for Landsat 8
+//   Radiometric saturation / dropped-pixel mask
+//
+// CHIRPS:
+//   annual precipitation sum
+//   annual 95th percentile of DAILY precipitation
+//
+// IMPORTANT:
+// Terrain-derived canonical grids are hard-coded below so that the exported
+// annual rasters align exactly to the final 30 m V4 terrain grids.
+//
+// ============================================================================
+
+
+// ============================================================================
+// USER CONTROL
+// ============================================================================
+
+// DO ONE ZONE AT A TIME.
+//
+// First:
+// var EXPORT_ZONES = ['Kogi'];
+//
+// Then rerun with:
+// var EXPORT_ZONES = ['Anambra'];
+// var EXPORT_ZONES = ['Sokoto'];
+// var EXPORT_ZONES = ['Borno'];
+
+var EXPORT_ZONES = ['Kogi'];
+
+var START_YEAR = 2000;
+var END_YEAR   = 2024;
+
+var DRIVE_FOLDER = 'AKERE_V4_Bands12_LOCKED';
+
+var CLOUD_COVER_MAX = 80;
+
+
+// ============================================================================
+// LOCKED CANONICAL V4 GRIDS
+// ============================================================================
+//
+// These come directly from the validated V4 terrain rasters.
+//
+// transform:
+// [xScale, xShear, xOrigin,
+//  yShear, yScale, yOrigin]
+//
+// Exact dimensions:
+// Kogi     9228 x 7412
+// Anambra  4814 x 4811
+// Sokoto   7297 x 5605
+// Borno    7311 x 7414
+//
+// ============================================================================
+
+var ZONES = {
+
+  Kogi: {
+    crs: 'EPSG:32632',
+
+    bounds: [
+      168150,
+      718500,
+      444990,
+      940860
+    ],
+
+    transform: [
+      30, 0, 168150,
+      0, -30, 940860
+    ],
+
+    width: 9228,
+    height: 7412
+  },
+
+
+  Anambra: {
+    crs: 'EPSG:32632',
+
+    bounds: [
+      222990,
+      608040,
+      367410,
+      752370
+    ],
+
+    transform: [
+      30, 0, 222990,
+      0, -30, 752370
+    ],
+
+    width: 4814,
+    height: 4811
+  },
+
+
+  Sokoto: {
+    crs: 'EPSG:32631',
+
+    bounds: [
+      662340,
+      1326990,
+      881250,
+      1495140
+    ],
+
+    transform: [
+      30, 0, 662340,
+      0, -30, 1495140
+    ],
+
+    width: 7297,
+    height: 5605
+  },
+
+
+  Borno: {
+    crs: 'EPSG:32633',
+
+    bounds: [
+      226350,
+      1160730,
+      445680,
+      1383150
+    ],
+
+    transform: [
+      30, 0, 226350,
+      0, -30, 1383150
+    ],
+
+    width: 7311,
+    height: 7414
+  }
+};
+
+
+// ============================================================================
+// COMMON HELPERS
+// ============================================================================
+
+function projectedRegion(zoneConfig) {
+
+  var projection = ee.Projection(
+    zoneConfig.crs
+  );
+
+  return ee.Geometry.Rectangle(
+    zoneConfig.bounds,
+    projection,
+    false
+  );
+}
+
+
+// ============================================================================
+// LANDSAT 5 / 7 QA MASK
+// ============================================================================
+//
+// QA_PIXEL:
+//
+// bit 0 = fill
+// bit 1 = dilated cloud
+// bit 2 = unused
+// bit 3 = cloud
+// bit 4 = cloud shadow
+// bit 5 = snow
+//
+// QA_RADSAT:
+// require zero so saturated / dropped pixels are excluded.
+//
+// ============================================================================
+
+function maskL57(image) {
+
+  var qa = image.select(
+    'QA_PIXEL'
+  );
+
+  var badBits =
+      (1 << 0) |
+      (1 << 1) |
+      (1 << 3) |
+      (1 << 4) |
+      (1 << 5);
+
+  var qaMask = qa
+    .bitwiseAnd(badBits)
+    .eq(0);
+
+  var saturationMask = image
+    .select('QA_RADSAT')
+    .eq(0);
+
+  return image.updateMask(
+    qaMask.and(
+      saturationMask
+    )
+  );
+}
+
+
+// ============================================================================
+// LANDSAT 8 QA MASK
+// ============================================================================
+//
+// QA_PIXEL:
+//
+// bit 0 = fill
+// bit 1 = dilated cloud
+// bit 2 = high-confidence cirrus
+// bit 3 = cloud
+// bit 4 = cloud shadow
+// bit 5 = snow
+//
+// ============================================================================
+
+function maskL8(image) {
+
+  var qa = image.select(
+    'QA_PIXEL'
+  );
+
+  var badBits =
+      (1 << 0) |
+      (1 << 1) |
+      (1 << 2) |
+      (1 << 3) |
+      (1 << 4) |
+      (1 << 5);
+
+  var qaMask = qa
+    .bitwiseAnd(badBits)
+    .eq(0);
+
+  var saturationMask = image
+    .select('QA_RADSAT')
+    .eq(0);
+
+  return image.updateMask(
+    qaMask.and(
+      saturationMask
+    )
+  );
+}
+
+
+// ============================================================================
+// LANDSAT 5 / 7 PREPROCESSOR
+// ============================================================================
+
+function prepL57(image) {
+
+  image = maskL57(
+    image
+  );
+
+  var sr = image
+    .select(
+      [
+        'SR_B1',
+        'SR_B2',
+        'SR_B3',
+        'SR_B4',
+        'SR_B5',
+        'SR_B7'
+      ],
+      [
+        'Blue',
+        'Green',
+        'Red',
+        'NIR',
+        'SWIR1',
+        'SWIR2'
+      ]
+    )
+    .multiply(
+      0.0000275
+    )
+    .add(
+      -0.2
+    );
+
+  return sr.copyProperties(
+    image,
+    [
+      'system:time_start',
+      'SPACECRAFT_ID',
+      'LANDSAT_PRODUCT_ID'
+    ]
+  );
+}
+
+
+// ============================================================================
+// LANDSAT 8 PREPROCESSOR
+// ============================================================================
+
+function prepL8(image) {
+
+  image = maskL8(
+    image
+  );
+
+  var sr = image
+    .select(
+      [
+        'SR_B2',
+        'SR_B3',
+        'SR_B4',
+        'SR_B5',
+        'SR_B6',
+        'SR_B7'
+      ],
+      [
+        'Blue',
+        'Green',
+        'Red',
+        'NIR',
+        'SWIR1',
+        'SWIR2'
+      ]
+    )
+    .multiply(
+      0.0000275
+    )
+    .add(
+      -0.2
+    );
+
+  return sr.copyProperties(
+    image,
+    [
+      'system:time_start',
+      'SPACECRAFT_ID',
+      'LANDSAT_PRODUCT_ID'
+    ]
+  );
+}
+
+
+// ============================================================================
+// GET LANDSAT COLLECTION FOR ONE YEAR
+// ============================================================================
+
+function landsatCollection(
+  year,
+  region
+) {
+
+  var start = ee.Date.fromYMD(
+    year,
+    1,
+    1
+  );
+
+  var end = start.advance(
+    1,
+    'year'
+  );
+
+
+  // --------------------------------------------------------------------------
+  // 2000–2012
+  // Landsat 5 + Landsat 7
+  // --------------------------------------------------------------------------
+
+  if (year <= 2012) {
+
+    var l5 = ee.ImageCollection(
+        'LANDSAT/LT05/C02/T1_L2'
+      )
+      .filterBounds(
+        region
+      )
+      .filterDate(
+        start,
+        end
+      )
+      .filter(
+        ee.Filter.lt(
+          'CLOUD_COVER',
+          CLOUD_COVER_MAX
+        )
+      )
+      .map(
+        prepL57
+      );
+
+
+    var l7 = ee.ImageCollection(
+        'LANDSAT/LE07/C02/T1_L2'
+      )
+      .filterBounds(
+        region
+      )
+      .filterDate(
+        start,
+        end
+      )
+      .filter(
+        ee.Filter.lt(
+          'CLOUD_COVER',
+          CLOUD_COVER_MAX
+        )
+      )
+      .map(
+        prepL57
+      );
+
+
+    return l5.merge(
+      l7
+    );
+  }
+
+
+  // --------------------------------------------------------------------------
+  // 2013–2024
+  // Landsat 8 only.
+  //
+  // We intentionally do NOT introduce Landsat 9 in 2021/2022 because this
+  // final temporal dataset is designed to avoid another sensor transition.
+  // --------------------------------------------------------------------------
+
+  var l8 = ee.ImageCollection(
+      'LANDSAT/LC08/C02/T1_L2'
+    )
+    .filterBounds(
+      region
+    )
+    .filterDate(
+      start,
+      end
+    )
+    .filter(
+      ee.Filter.lt(
+        'CLOUD_COVER',
+        CLOUD_COVER_MAX
+      )
+    )
+    .map(
+      prepL8
+    );
+
+
+  return l8;
+}
+
+
+// ============================================================================
+// ANNUAL LANDSAT MEDIAN
+// ============================================================================
+
+function annualReflectance(
+  year,
+  region
+) {
+
+  var collection = landsatCollection(
+    year,
+    region
+  );
+
+  return collection
+    .median()
+    .select(
+      [
+        'Blue',
+        'Green',
+        'Red',
+        'NIR',
+        'SWIR1',
+        'SWIR2'
+      ]
+    )
+    .clip(
+      region
+    );
+}
+
+
+// ============================================================================
+// SPECTRAL INDICES
+// ============================================================================
+//
+// Indices are calculated AFTER producing the annual reflectance median.
+//
+// This is now part of the locked preprocessing definition.
+//
+// ============================================================================
+
+function addIndices(
+  reflectance
+) {
+
+  var ndvi = reflectance
+    .normalizedDifference(
+      [
+        'NIR',
+        'Red'
+      ]
+    )
+    .rename(
+      'NDVI'
+    );
+
+
+  var ndwi = reflectance
+    .normalizedDifference(
+      [
+        'Green',
+        'NIR'
+      ]
+    )
+    .rename(
+      'NDWI'
+    );
+
+
+  var ndbi = reflectance
+    .normalizedDifference(
+      [
+        'SWIR1',
+        'NIR'
+      ]
+    )
+    .rename(
+      'NDBI'
+    );
+
+
+  var bsi = reflectance.expression(
+
+    '((SWIR1 + RED) - (NIR + BLUE)) / ' +
+    '((SWIR1 + RED) + (NIR + BLUE))',
+
+    {
+      SWIR1:
+        reflectance.select(
+          'SWIR1'
+        ),
+
+      RED:
+        reflectance.select(
+          'Red'
+        ),
+
+      NIR:
+        reflectance.select(
+          'NIR'
+        ),
+
+      BLUE:
+        reflectance.select(
+          'Blue'
+        )
+    }
+
+  ).rename(
+    'BSI'
+  );
+
+
+  return reflectance
+
+    .addBands(
+      ndvi
+    )
+
+    .addBands(
+      ndwi
+    )
+
+    .addBands(
+      ndbi
+    )
+
+    .addBands(
+      bsi
+    );
+}
+
+
+// ============================================================================
+// CHIRPS
+// ============================================================================
+
+function annualCHIRPS(
+  year,
+  region
+) {
+
+  var start = ee.Date.fromYMD(
+    year,
+    1,
+    1
+  );
+
+  var end = start.advance(
+    1,
+    'year'
+  );
+
+
+  var daily = ee.ImageCollection(
+      'UCSB-CHG/CHIRPS/DAILY'
+    )
+    .filterDate(
+      start,
+      end
+    )
+    .select(
+      'precipitation'
+    );
+
+
+  var annual = daily
+    .sum()
+    .rename(
+      'P_annual'
+    );
+
+
+  var p95 = daily
+    .reduce(
+      ee.Reducer.percentile(
+        [95]
+      )
+    )
+    .rename(
+      'P_95'
+    );
+
+
+  return annual
+
+    .addBands(
+      p95
+    )
+
+    .clip(
+      region
+    );
+}
+
+
+// ============================================================================
+// BUILD FINAL 12-BAND ANNUAL IMAGE
+// ============================================================================
+
+function buildAnnualImage(
+  year,
+  zoneName,
+  zoneConfig,
+  region
+) {
+
+  var collection = landsatCollection(
+    year,
+    region
+  );
+
+
+  var reflectance = collection
+    .median()
+    .select(
+      [
+        'Blue',
+        'Green',
+        'Red',
+        'NIR',
+        'SWIR1',
+        'SWIR2'
+      ]
+    )
+    .clip(
+      region
+    );
+
+
+  var optical = addIndices(
+    reflectance
+  );
+
+
+  var rainfall = annualCHIRPS(
+    year,
+    region
+  );
+
+
+  var finalImage = optical
+
+    .select(
+      [
+        'Blue',
+        'Green',
+        'Red',
+        'NIR',
+        'SWIR1',
+        'SWIR2',
+        'NDVI',
+        'NDWI',
+        'NDBI',
+        'BSI'
+      ]
+    )
+
+    .addBands(
+      rainfall.select(
+        [
+          'P_annual',
+          'P_95'
+        ]
+      )
+    )
+
+    .toFloat();
+
+
+  var sensorGroup =
+    year <= 2012
+      ? 'Landsat5+7'
+      : 'Landsat8';
+
+
+  finalImage = finalImage.set({
+
+    AKERE_VERSION:
+      'V4_LOCKED',
+
+    zone:
+      zoneName,
+
+    year:
+      year,
+
+    sensor_group:
+      sensorGroup,
+
+    landsat_collection:
+      'USGS Collection 2 Tier 1 Level 2',
+
+    optical_scale:
+      0.0000275,
+
+    optical_offset:
+      -0.2,
+
+    cloud_cover_scene_filter:
+      CLOUD_COVER_MAX,
+
+    composite:
+      'annual_median_after_QA_mask',
+
+    indices:
+      'computed_from_annual_median_reflectance',
+
+    chirps:
+      'UCSB-CHG/CHIRPS/DAILY',
+
+    rainfall_features:
+      'annual_sum_and_daily_p95',
+
+    output_crs:
+      zoneConfig.crs,
+
+    output_resolution_m:
+      30,
+
+    landsat_scene_count:
+      collection.size()
+  });
+
+
+  return finalImage;
+}
+
+
+// ============================================================================
+// PRINT LOCKED CONFIGURATION
+// ============================================================================
+
+print(
+  '============================================================'
+);
+
+print(
+  'AKERE V4 LOCKED EXPORT'
+);
+
+print(
+  'Export zones:',
+  EXPORT_ZONES
+);
+
+print(
+  'Years:',
+  START_YEAR,
+  'to',
+  END_YEAR
+);
+
+print(
+  'Drive folder:',
+  DRIVE_FOLDER
+);
+
+print(
+  'Scene cloud-cover filter:',
+  CLOUD_COVER_MAX
+);
+
+print(
+  '============================================================'
+);
+
+
+// ============================================================================
+// EXPORT LOOP
+// ============================================================================
+
+EXPORT_ZONES.forEach(
+  function(zoneName) {
+
+    var zone = ZONES[
+      zoneName
+    ];
+
+    if (!zone) {
+      throw new Error(
+        'Unknown zone: ' +
+        zoneName
+      );
+    }
+
+
+    var region = projectedRegion(
+      zone
+    );
+
+
+    print(
+      '------------------------------------------------------------'
+    );
+
+    print(
+      'ZONE:',
+      zoneName
+    );
+
+    print(
+      'CRS:',
+      zone.crs
+    );
+
+    print(
+      'Expected dimensions:',
+      zone.width +
+      ' x ' +
+      zone.height
+    );
+
+    print(
+      'Canonical transform:',
+      zone.transform
+    );
+
+
+    for (
+      var year = START_YEAR;
+      year <= END_YEAR;
+      year++
+    ) {
+
+      var collection =
+        landsatCollection(
+          year,
+          region
+        );
+
+
+      print(
+        zoneName,
+        year,
+        'Landsat scenes:',
+        collection.size()
+      );
+
+
+      var annual =
+        buildAnnualImage(
+          year,
+          zoneName,
+          zone,
+          region
+        );
+
+
+      var prefix =
+        zoneName +
+        '_' +
+        year +
+        '_bands12_v4locked';
+
+
+      Export.image.toDrive({
+
+        image:
+          annual,
+
+        description:
+          'AKERE_V4_' +
+          zoneName +
+          '_' +
+          year,
+
+        folder:
+          DRIVE_FOLDER,
+
+        fileNamePrefix:
+          prefix,
+
+        region:
+          region,
+
+        crs:
+          zone.crs,
+
+        crsTransform:
+          zone.transform,
+
+        maxPixels:
+          1e11,
+
+        fileDimensions:
+          8192,
+
+        shardSize:
+          256,
+
+        skipEmptyTiles:
+          false,
+
+        fileFormat:
+          'GeoTIFF',
+
+        formatOptions: {
+          cloudOptimized:
+            true
+        }
+      });
+    }
+  }
+);
+
+
+// ============================================================================
+// DISPLAY ONE CHECK IMAGE
+// ============================================================================
+
+var previewZoneName =
+  EXPORT_ZONES[0];
+
+var previewZone =
+  ZONES[
+    previewZoneName
+  ];
+
+var previewRegion =
+  projectedRegion(
+    previewZone
+  );
+
+var preview =
+  buildAnnualImage(
+    2020,
+    previewZoneName,
+    previewZone,
+    previewRegion
+  );
+
+
+print(
+  'Preview final bands:',
+  preview.bandNames()
+);
+
+print(
+  'Preview metadata:',
+  preview.toDictionary()
+);
+
+
+Map.centerObject(
+  previewRegion,
+  7
+);
+
+
+Map.addLayer(
+  preview.select(
+    [
+      'Red',
+      'Green',
+      'Blue'
+    ]
+  ),
+  {
+    min: 0.02,
+    max: 0.30
+  },
+  previewZoneName +
+  ' 2020 RGB',
+  false
+);
+
+
+Map.addLayer(
+  preview.select(
+    'NDVI'
+  ),
+  {
+    min: -0.2,
+    max: 0.8
+  },
+  previewZoneName +
+  ' 2020 NDVI',
+  true
+);

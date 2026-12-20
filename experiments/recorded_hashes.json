@@ -1,0 +1,12 @@
+{
+  "bench_common.py": "2fe71763bf4ab56dcf5b2d5c192d7149e7fd7cb94352530212fd011bfd1bb122",
+  "bench_prithvi.py": "1013abc2eeb4c9f3704c99c88a675b9d248753005b0bbe0b377b6f209e742df9",
+  "prithvi_variants.py": "98eb6eb28f2b9c04b2ffea9c4147df3fe6b5fe0d4be1d363e0b8094847ca8986",
+  "rev_common.py": "aa45f17e352d628b3edb897c0562a2c48a405023fec7d9b31a251c9f4ac28b5b",
+  "rse_arch.py": "0a2a2496dcd8003befac93be7ab808e8ffd43a8e009e8db27ddfe263814139ab",
+  "rse_cpu.py": "0dca2679462fef47345e849f1ec07482c6f3bb2dce859597151e42d73b40ebe7",
+  "rse_followup.py": "6f830f19a4ebd7594a6a5ee76c04503111118347025d1514ed50d1067601f9cb",
+  "rse_p40.py": "8c82cafeae967e5378304218b35d83d0c42f9b6b71306f60b74216ef093268b5",
+  "scaling_runs.py": "c4dc3258e2db4b4e4475b46abefdabf4ab64e35011ff84fb68c42ed79daeb57d",
+  "train_static_transfer_v4.py": "66324dd0ae579e69997e947d1f63913b8398cf00ae0bf5221b4f02abad0bf90e"
+}

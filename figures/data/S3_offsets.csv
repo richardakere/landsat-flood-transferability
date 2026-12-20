@@ -1,0 +1,9 @@
+model,direction,original_mean,original_sd,observed_mean,observed_sd,reversed_mean,reversed_sd
+Prithvi,Kogi → Sokoto,0.957,0.011,0.965,0.005,0.954,0.014
+Prithvi,Kogi → Borno,0.656,0.106,0.65,0.099,0.616,0.097
+Prithvi,Anambra → Sokoto,0.948,0.016,0.945,0.017,0.949,0.014
+Prithvi,Anambra → Borno,0.687,0.112,0.632,0.08,0.717,0.132
+CNN-LSTM,Kogi → Sokoto,0.801,0.122,0.79,0.133,0.822,0.112
+CNN-LSTM,Kogi → Borno,0.767,0.117,0.788,0.086,0.774,0.106
+CNN-LSTM,Anambra → Sokoto,0.528,0.146,0.509,0.137,0.548,0.161
+CNN-LSTM,Anambra → Borno,0.627,0.221,0.631,0.215,0.631,0.234

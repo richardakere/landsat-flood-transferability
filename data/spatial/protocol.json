@@ -1,0 +1,8 @@
+{
+  "mode": "run",
+  "score_sha256": "895d9584a62bd57b3fbf97215edc49b8182f179711e6d35371eda499dd785c04",
+  "script_sha256": "0dca2679462fef47345e849f1ec07482c6f3bb2dce859597151e42d73b40ebe7",
+  "numpy": "1.26.4",
+  "python": "3.9.25 (main, Nov  3 2025, 22:33:05) \n[GCC 11.2.0]",
+  "draws": 2000
+}
