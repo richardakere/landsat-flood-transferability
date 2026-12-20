@@ -1,75 +1,82 @@
 # Reference sampling and flood susceptibility transfer
 
-**How reference sampling shapes transferability estimates for Landsat-based flood susceptibility models: evidence from four Nigerian landscapes**
+Replication code for the manuscript *How reference sampling shapes transferability estimates for Landsat-based flood susceptibility models: evidence from four Nigerian landscapes*.
 
-Richard Joshua Akeredolu · Homa Bahmani · Ao Yibin · Ologun Sodiq Babatunde
+Richard Joshua Akeredolu, Homa Bahmani, Ao Yibin and Ologun Sodiq Babatunde
 
-Replication candidate for ISPRS Journal of Photogrammetry and Remote Sensing. Intended for release after author review and permission checks.
+## 1. Quick start
 
-## Reproduce the paper's numerical and graphical evidence on CPU
+The CPU workflow verifies the reported distance-bin and elevation-balanced results, recalculates model contrasts and spatial diagnostics, checks calibration summaries, and generates all 20 paper figures. No GPU, Google Earth Engine account or model checkpoint is required for this workflow.
 
-Python 3.12 is used for replay. Install the dependencies in a fresh environment.
+Install [Git](https://git-scm.com/) and [Conda](https://docs.conda.io/) or use an existing Python 3.12 environment. Run the following commands in a terminal (Anaconda Prompt on Windows).
 
 ```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
+git clone https://github.com/richardakere/landsat-flood-transferability.git
+cd landsat-flood-transferability
+conda create -n landsat-replay python=3.12 -y
+conda activate landsat-replay
 python -m pip install -r requirements.txt
-python reproduce.py
+python verify_sources.py
 python reproduce.py --figures
 ```
 
-The first command that runs reproduce.py checks the final distance-bin comparisons, elevation balance, interval summaries, paired model contrasts, spatial summaries and calibration. The second also generates all 20 publication figures, the figure gallery, PNG exports and graphical abstract. All use archived study evidence rather than retraining neural networks. For the closest visual layout install Liberation Sans. Font versions can affect text spacing.
+If only the numerical checks are needed, run `python reproduce.py`.
 
-| Component | Reproduction entry point | Evidence |
-|---|---|---|
-| Distance analysis | analysis/distance/verify_tables.py | Figure 5 and Tables S30–S37 |
-| Architecture and scaling | analysis/contrasts.py; analysis/sensitivity/recalculate.py | Tables S22–S23 and paired comparisons |
-| Spatial diagnostics | analysis/spatial.py | Block deletion, distance decomposition and environmental contrasts |
-| Historical and calibration | figures/audit.py | Historical comparisons and local calibration summaries |
-| Figures 1–20 | figures/make_figures.py | All final plates |
-| Graphical abstract | figures/graphical_abstract.py | Graphical abstract |
-| GPU experiments | experiments/ | Recovered original training and control code; see data and environment requirements |
+## 2. Results and output files
 
-The primary results are Prithvi's 0–1 km to >10 km mean transfer AUC increase (0.704 to 0.936) and the raw versus elevation-balanced beyond/within-2 km gap (0.148 to 0.069). The replay checks run-level scores, 96 model-direction profiles, 800 interval records and the aggregate figure data. It uses archived georeferenced-map renderings for the map panels, and cannot produce new maps at different projections or resolutions without the underlying rasters and predictions. Some earlier benchmark or supplementary tables are archived summaries rather than reconstructed from individual predictions.
+| Output | Location |
+| --- | --- |
+| Recalculated model contrasts and sensitivity tables | `outputs/` |
+| Spatial and environmental diagnostics | `outputs/spatial/` |
+| Publication figures (PDF) | `figures/figures/` |
+| Figure images (300 dpi PNG) | `figures/png_300dpi/` |
+| Captioned figure gallery | `figures/gallery.pdf` |
+| Graphical abstract | `figures/Graphical_Abstract.pdf` and `figures/Graphical_Abstract.png` |
 
-## Recompute the headline results from individual test predictions
+Successful numerical replay prints `Replay passed`. Figure generation produces 20 PDF plates and 20 PNG exports. Install the Liberation Sans font for the closest visual match.
 
-The authors retain the original compact test exports. They are not bundled into this public-release candidate. The separate author-only ISPRS_Replay_Inputs_PRIVATE.zip unpacks directly to an inputs/ directory; keep it outside the repository. Obtain the three exports from the corresponding author, check the SHA-256 values in analysis/distance/input_archives.sha256, and follow analysis/distance/README.txt. Use the structure below.
+The checks use the original archived run-level scores and summaries, including distance profiles for 96 model–direction combinations and 800 uncertainty interval records. Existing map panels use archived rendered map inputs. Regenerating spatial predictions or changing the map resolution requires the underlying rasters and model outputs.
+
+## 3. Recompute distance analyses from individual predictions
+
+To regenerate the distance-bin AUCs, elevation-balanced comparisons and spatial bootstrap intervals from individual predictions, obtain the original test exports from the corresponding author. Arrange the files as follows.
 
 ```text
 inputs/
-  bench_cache/
-  results_bench/
-  elevations/
-  ISPRS_Cells.npz
+├── bench_cache/
+├── results_bench/
+├── elevations/
+└── ISPRS_Cells.npz
 ```
 
-Then run
+Run from the repository root.
 
 ```bash
-python reproduce.py --inputs /path/to/inputs
+python reproduce.py --inputs ./inputs
 ```
 
-This regenerates all fourteen distance analysis outputs, including elevation-balanced estimates and bootstrap intervals, and compares them to the archived tables. It needs no model weights or GPU. Other experiments retain their archived aggregate/run-level outputs here.
+This regenerates all 14 distance-analysis CSV tables in `outputs/distance_recomputed/` and compares them with the archived results. To repeat the computation, specify a fresh output directory using `--distance-output`. The input file definitions, array ordering and checksums are documented in [the distance analysis guide](analysis/distance/README.txt).
 
-## Typeset the manuscript
+## 4. Data preparation and model training
 
-The matching author-only LaTeX archive is ISPRS_Reference_Sampling_Authors_Sources.zip. It also supplies the original paper-ready figure PDFs. Keep the manuscript source archive separate if the authors have not approved posting the paper publicly. XeLaTeX, the fonts and TeX packages used in the source archive are required.
+The study uses annual Landsat Collection 2 surface reflectance, CHIRPS rainfall, Copernicus DEM terrain and Global Flood Database labels across Anambra, Borno, Kogi and Sokoto, Nigeria. Researchers acquiring new satellite inputs must use their own Earth Engine account and export the study data to the required grid and file layout.
 
-```bash
-python build_manuscript.py /path/to/ISPRS_Reference_Sampling_Authors_Sources.zip manuscript
-```
+The [data preparation guide](data_preparation/README.md) describes the original Earth Engine export code, terrain preparation, label alignment, patch indices and remaining raw-data acquisition requirements. The [training guide](experiments/README.md) provides entry points for benchmarking, model adaptation, matched-capacity comparisons, pretraining and scaling controls, spatial and temporal diagnostics, and susceptibility mapping.
 
-Use a fresh output folder; add --regenerated-figures after the figure replay if desired. This compiles the main and supplementary TeX documents. It does not regenerate the editable Word file or the PDF's additional navigation postprocessing. The archived manuscript includes formatted tables whose source values were checked separately; the tables are not all generated from scratch by this script.
+The original model fits used two NVIDIA Tesla P40 GPUs and a separate Python 3.9 environment (PyTorch 2.1.2 with CUDA 12.1). Training requires the original prepared rasters, split indices, model assets and selected historical outputs. Some original DEM/GFD and sensor-pairing export procedures and the exact 12+4-band assembly routine require the study inputs or additional documentation from the authors. Some training scripts assume the original project path; the CPU replay is portable.
 
-## Original training code and release preparation
+## 5. Repository structure
 
-The recovered experiments/ modules cover the original classification benchmark, frozen splits, original controls, map inference, adaptation, factorial, capacity-matched and historical experiments. The recovered data_preparation/ modules include the V4 annual Earth Engine exporter, terrain and label preparation, and permanent-water exporter. Run python verify_sources.py with the replay environment to check the source inventory and all ten original production fingerprints without executing any experiment. Run python inspect_training_environment.py on the original R740 to obtain a read-only inventory of the installed training packages and available input files.
+| Directory | Contents |
+| --- | --- |
+| `analysis/` | Statistical replay, distance scoring, elevation balancing and uncertainty analysis |
+| `data/` | Archived experimental scores and spatial summaries |
+| `data_preparation/` | Earth Engine code and original geospatial preparation scripts |
+| `experiments/` | Original benchmark, training, inference and sensitivity scripts |
+| `figures/` | Plotting scripts and figure inputs |
+| `provenance/` | Original source inventory and SHA-256 fingerprints |
 
-See [the training guide](experiments/README.md) and [data preparation](data_preparation/README.md) for exact prerequisites and remaining gaps in original raw-data acquisition and assembly. The Python training environment and portable CPU replay environment are separate. Keep dated training environment metadata, original split data, validated rasters, source scalers, prediction arrays and selected checkpoints in private revision storage.
+## 6. Citation and data access
 
-The GitHub candidate is ready for author review. No public repository, license or DOI has been created. Review redistribution rights for all inputs and original scripts before changing visibility. Keep downloaded datasets, weights, caches, results trees, credentials, unrelated studies and old V1–V3 scripts outside Git. The source archive inventories are in provenance/. The recorded code assumes the original server layout and should not be launched against existing runs without reviewing its output behavior.
+If you use this repository, please cite the associated study and acknowledge the authors listed in [CITATION.cff](CITATION.cff). For access to the original test predictions, prepared rasters, split metadata and model outputs, contact the corresponding author. Consult the original data and model providers for their applicable terms of use.
 
-Create an empty private repository named landsat-flood-transferability in the corresponding author's GitHub account (or agreed owner account). Extract this archive as a separate project directory. Review files before the initial commit; see GITHUB_SETUP.md for commands. Once an accessible release exists, update the paper's code availability statement with the actual URL.
-
-Natural Earth boundaries are provided for the figure replay. No license for third-party inputs is granted by this package. Confirm the license with the authors before public release.
